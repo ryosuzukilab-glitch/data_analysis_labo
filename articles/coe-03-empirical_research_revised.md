@@ -105,7 +105,7 @@ $$
 
 ATEが紛争発生確率の変化幅を表すのに対して、PNは、非民主主義状態で実際に発生した紛争のうち、**民主主義制度が存在していれば発生しなかった紛争の割合** を表します。
 
-![alt text](../images/CoE-03-empirical_research_revised/fig-01-ate-vs-pn.png)
+![ATEとPNが表す量の違い](/images/CoE-03-empirical_research_revised/fig-01-ate-vs-pn.png)
 
 
 ## 3. なぜ原因帰属確率を点識別できるのか？
@@ -113,20 +113,24 @@ ATEが紛争発生確率の変化幅を表すのに対して、PNは、非民主
 原因の確率を識別するための理論的な条件については、黒木（2017）第6・7章を参照してください [4]。
 
 **仮定① 条件付き交換可能性（Conditional Exchangeability）**
+
 $$
 (Y(0),Y(1)) \perp D \mid W
 $$
+
 観測された共変量 $W$ を統制すれば、民主主義状態の違いと潜在的な紛争リスクとの交絡が除去されるという仮定です。
 この仮定により、整合性・正値性などの条件も成立していれば、回帰モデルから得られる予測確率を因果的な紛争発生確率として解釈できます。
 
 **仮定② 単調性（Monotonicity）**
+
 $$
 Y_i(1) \geq Y_i(0) \quad \forall i
 $$
+
 今回の場合、非民主主義から民主主義へと変化することで、かえって紛争が発生するようになる事例は存在しないという仮定です。
 つまり、以下の潜在反応タイプは存在しないと仮定しています。
 
-![alt text](../images/CoE-03-empirical_research_revised/fig-02-monotonicity-types.png)
+![単調性の仮定によって除外される潜在反応タイプ](/images/CoE-03-empirical_research_revised/fig-02-monotonicity-types.png)
 
 - 非民主主義状態では紛争が発生しない：$Y_i(1)=0$
 - 民主主義状態では紛争が発生する：$Y_i(0)=1$
@@ -135,7 +139,7 @@ $$
 
 ## 4. 推定結果
 
-![alt text](../images/CoE-03-empirical_research_revised/fig-03-pn-results.png)
+![民主主義の閾値ごとの原因帰属確率PNの推定結果](/images/CoE-03-empirical_research_revised/fig-03-pn-results.png)
 
 | 民主主義と定義する閾値 | PNの報告値 | 95%信頼区間 |
 |---|---:|---:|
