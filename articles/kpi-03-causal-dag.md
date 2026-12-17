@@ -175,7 +175,7 @@ KPIツリーは売上の構成を表しますが、割引、人員配置、販�
 
 ## 4-1. 来店・購入・支出を説明するDAG
 
-![DAG](/images/kpi-02-causal-dag/fig4-1-dag-grouped.svg)
+![来店・購入・支出を説明する因果DAG](/images/kpi-02-causal-dag/fig4-1-dag.png)
 
 *図4-1：売上を構成する3つのKPIの因果DAG。青い枠は結果変数、緑の矢印は正、赤の矢印は負の効果を想定する経路。符号は本事例で検証する仮説。*
 
