@@ -1,0 +1,28 @@
+flowchart LR
+    G[顧客の需要・嗜好・予算] --> A
+    G --> B
+    G --> C
+    S[品揃え・在庫・価格・商品提案] --> A
+    S --> B
+    S --> C
+    subgraph D[顧客の購買意思決定]
+        direction LR
+        A[カテゴリー選択] --> B[商品・ブランド選択] --> C[購入数量選択]
+    end
+    A -.-> T[購入商品と数量]
+    B -.-> T
+    C -.-> T
+    T -.-> X[平均販売単価 R/K]
+    T -.-> Y[平均購入点数 K/Q]
+    J[商品別の実売価格] -.-> X
+    S --> J
+    X -.-> P[平均購入単価 P = 平均販売単価 × 平均購入点数]
+    Y -.-> P
+    classDef env fill:#eef0f3,stroke:#8993a2,color:#222;
+    classDef action fill:#e8f1fc,stroke:#4279ba,color:#222;
+    classDef mid fill:#fff0da,stroke:#b7791f,color:#222;
+    classDef kpi fill:#e0f2ec,stroke:#27816a,color:#222;
+    class G env;
+    class S,J action;
+    class A,B,C,T mid;
+    class X,Y,P kpi;

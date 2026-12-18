@@ -1,0 +1,55 @@
+flowchart TD
+    subgraph pre[介入前の事業条件]
+        X["曜日・季節・イベント等 X"] --> F["事前需要予測 F"]
+    end
+    subgraph act[施策変数]
+        S["繁忙時の配置スタッフ数 S"]
+        d["割引率 d"]
+    end
+    subgraph res[供給能力・来店需要]
+        H["繁忙時の接客工数 H"]
+        D["繁忙時来店者数 D"]
+        N["全時間帯の来店者数 N"]
+    end
+    subgraph med[接客環境]
+        W["平均接客待ち時間 W"]
+        M["接客実施率 M"]
+    end
+    subgraph kpi[収益ドライバー・成果]
+        C["購入率 C"]
+        P["平均購入単価 P"]
+        R["売上高 R = N × C × P"]
+    end
+    F --> S
+    F --> d
+    X --> D
+    X --> N
+    X --> C
+    X --> P
+    S --> H
+    d --> N
+    d --> C
+    d --> P
+    H --> W
+    H --> M
+    D --> W
+    D --> M
+    W --> M
+    W --> C
+    M --> C
+    M --> P
+    D --> C
+    N --> C
+    N -.-> R
+    C -.-> R
+    P -.-> R
+    classDef precond fill:#eef0f3,stroke:#8993a2,color:#222;
+    classDef staff fill:#e8f1fc,stroke:#4279ba,color:#222;
+    classDef discount fill:#e0f2ec,stroke:#27816a,color:#222;
+    classDef mediator fill:#fff0da,stroke:#b7791f,color:#222;
+    classDef kpi fill:#f3f4f6,stroke:#8993a2,color:#222;
+    class X,F precond;
+    class S,H staff;
+    class d,D,N,C,P,R discount;
+    class W,M mediator;
+    class N,C,P,R kpi;

@@ -1,0 +1,34 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.47", fontname="Noto Sans CJK JP", fontsize=15, dpi=170, compound=true, newrank=true];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK JP", fontsize=13, margin="0.16,0.11", penwidth=1.4, fontcolor="#24364b"];
+edge [fontname="Noto Sans CJK JP", fontsize=10, color="#64748b", fontcolor="#475569", arrowsize=0.65, penwidth=1.3];
+subgraph cluster_D { label="顧客の購買意思決定"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"A" [label="カテゴリー選択", shape=box, fillcolor="#fff0da", color="#b7791f"];
+"B" [label="商品・ブランド選択", shape=box, fillcolor="#fff0da", color="#b7791f"];
+"C" [label="購入数量選択", shape=box, fillcolor="#fff0da", color="#b7791f"];
+}
+"G" [label="顧客の需要・嗜好・予算", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+"S" [label="品揃え・在庫・価格・商品提案", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"T" [label="購入商品と数量", shape=box, fillcolor="#fff0da", color="#b7791f"];
+"X" [label="平均販売単価 R/K", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"Y" [label="平均購入点数 K/Q", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"J" [label="商品別の実売価格", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"P" [label="平均購入単価 P = \n平均販売単価 × 平均購入点数", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"G" -> "A" [];
+"G" -> "B" [];
+"G" -> "C" [];
+"S" -> "A" [];
+"S" -> "B" [];
+"S" -> "C" [];
+"A" -> "B" [];
+"B" -> "C" [];
+"A" -> "T" [style=dashed];
+"B" -> "T" [style=dashed];
+"C" -> "T" [style=dashed];
+"T" -> "X" [style=dashed];
+"T" -> "Y" [style=dashed];
+"J" -> "X" [style=dashed];
+"S" -> "J" [];
+"X" -> "P" [style=dashed];
+"Y" -> "P" [style=dashed];
+}

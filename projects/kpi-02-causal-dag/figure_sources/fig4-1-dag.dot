@@ -1,0 +1,51 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.47", fontname="Noto Sans CJK JP", fontsize=15, dpi=170, compound=true, newrank=true];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK JP", fontsize=13, margin="0.16,0.11", penwidth=1.4, fontcolor="#24364b"];
+edge [fontname="Noto Sans CJK JP", fontsize=10, color="#64748b", fontcolor="#475569", arrowsize=0.65, penwidth=1.3];
+subgraph cluster_pre { label="介入前の事業条件"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"X" [label="曜日・季節・イベント等 X", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+"F" [label="事前需要予測 F", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+}
+subgraph cluster_act { label="施策変数"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"S" [label="繁忙時の配置スタッフ数 S", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"d" [label="割引率 d", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+}
+subgraph cluster_res { label="供給能力・来店需要"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"H" [label="繁忙時の接客工数 H", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"D" [label="繁忙時来店者数 D", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"N" [label="全時間帯の来店者数 N", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+}
+subgraph cluster_med { label="接客環境"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"W" [label="平均接客待ち時間 W", shape=box, fillcolor="#fff0da", color="#b7791f"];
+"M" [label="接客実施率 M", shape=box, fillcolor="#fff0da", color="#b7791f"];
+}
+subgraph cluster_kpi { label="収益ドライバー・成果"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"C" [label="購入率 C", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"P" [label="平均購入単価 P", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"R" [label="売上高 R = N × C × P", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+}
+"X" -> "F" [];
+"F" -> "S" [];
+"F" -> "d" [];
+"X" -> "D" [];
+"X" -> "N" [];
+"X" -> "C" [];
+"X" -> "P" [];
+"S" -> "H" [];
+"d" -> "N" [];
+"d" -> "C" [];
+"d" -> "P" [];
+"H" -> "W" [];
+"H" -> "M" [];
+"D" -> "W" [];
+"D" -> "M" [];
+"W" -> "M" [];
+"W" -> "C" [];
+"M" -> "C" [];
+"M" -> "P" [];
+"D" -> "C" [];
+"N" -> "C" [];
+"N" -> "R" [style=dashed];
+"C" -> "R" [style=dashed];
+"P" -> "R" [style=dashed];
+}

@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.47", fontname="Noto Sans CJK JP", fontsize=15, dpi=170, compound=true, newrank=true];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK JP", fontsize=13, margin="0.16,0.11", penwidth=1.4, fontcolor="#24364b"];
+edge [fontname="Noto Sans CJK JP", fontsize=10, color="#64748b", fontcolor="#475569", arrowsize=0.65, penwidth=1.3];
+"B" [label="現状：需要に対して接客能力が不足", shape=box, fillcolor="#f1f5f9", color="#94a3b8"];
+"S" [label="供給側：接客工数を増やす", shape=box, fillcolor="#f1f5f9", color="#94a3b8"];
+"A" [label="需要側：繁忙時の需要を分散する", shape=box, fillcolor="#f1f5f9", color="#94a3b8"];
+"M" [label="接客機会の拡大・待ち時間の短縮を期待", shape=box, fillcolor="#f1f5f9", color="#94a3b8"];
+"C" [label="購入率の改善を期待", shape=box, fillcolor="#f1f5f9", color="#94a3b8"];
+"B" -> "S" [];
+"B" -> "A" [];
+"S" -> "M" [];
+"A" -> "M" [];
+"M" -> "C" [];
+}

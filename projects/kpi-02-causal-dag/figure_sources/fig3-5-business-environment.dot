@@ -1,0 +1,29 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.47", fontname="Noto Sans CJK JP", fontsize=15, dpi=170, compound=true, newrank=true];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK JP", fontsize=13, margin="0.16,0.11", penwidth=1.4, fontcolor="#24364b"];
+edge [fontname="Noto Sans CJK JP", fontsize=10, color="#64748b", fontcolor="#475569", arrowsize=0.65, penwidth=1.3];
+subgraph cluster_E { label="市場・競争環境：3C分析の顧客・競合"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"A" [label="市場需要・施設来館数", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+"B" [label="季節・施設イベント", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+"D" [label="競合の価格・品揃え", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+}
+subgraph cluster_S { label="自社：マーケティング・ミックスと業務方針"; color="#cbd5e1"; style="rounded"; bgcolor="#f8fafc"; margin=16;
+"J" [label="販売価格・販促条件", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"K" [label="広告配信条件", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"L" [label="発注・補充方針", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+"M" [label="人員配置・業務配分", shape=box, fillcolor="#e8f1fc", color="#4279ba"];
+}
+"F" [label="事前の需要予測", shape=box, fillcolor="#eef0f3", color="#8993a2"];
+"Y" [label="顧客の来店・購入・商品選択", shape=box, fillcolor="#fff0da", color="#b7791f"];
+"H" [label="店頭の接客・在庫・購買環境", shape=box, fillcolor="#fff0da", color="#b7791f"];
+"R" [label="来店者数・購入率・平均購入単価", shape=box, fillcolor="#e0f2ec", color="#27816a"];
+"A" -> "F" [ltail=cluster_E];
+"A" -> "Y" [ltail=cluster_E];
+"F" -> "J" [lhead=cluster_S];
+"A" -> "J" [ltail=cluster_E];
+"J" -> "H" [ltail=cluster_S];
+"K" -> "Y" [];
+"J" -> "Y" [];
+"H" -> "Y" [];
+"Y" -> "R" [style=dashed, label="集計"];
+}

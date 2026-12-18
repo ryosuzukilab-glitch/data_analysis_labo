@@ -1,0 +1,14 @@
+flowchart LR
+    A[買物目的・需要] --> B[店舗の認知・情報探索]
+    B --> C[店舗の比較・評価]
+    D[品揃え・価格・競合] --> C
+    E[時間・アクセス制約] --> C
+    C --> F{自店舗に来店するか}
+    F -. 来店の集計 .-> N[来店者数 N]
+    F -->|来店しない| X[他店・来店見送り]
+    classDef env fill:#eef0f3,stroke:#8993a2,color:#222;
+    classDef mid fill:#fff0da,stroke:#b7791f,color:#222;
+    classDef kpi fill:#e0f2ec,stroke:#27816a,color:#222;
+    class A,D,E,X env;
+    class B,C,F mid;
+    class N kpi;

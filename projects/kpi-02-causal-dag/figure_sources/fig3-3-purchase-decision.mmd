@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph S[企業が提供する購買環境]
+        direction LR
+        A[品揃え・陳列・在庫]
+        B[価格・商品情報]
+        D[接客・レジ対応]
+    end
+    subgraph O[顧客の情報処理・判断]
+        direction LR
+        E[商品探索] --> F[商品評価] --> G[購入判断]
+    end
+    A --> E
+    B --> F
+    D --> F
+    D --> G
+    G --> H{購入するか}
+    H -->|購入| I[購入あり]
+    H -->|見送り| J[購入なし・離脱]
+    I -. 集計 .-> C[購入率 C]
+    J -. 集計 .-> C
+    classDef action fill:#e8f1fc,stroke:#4279ba,color:#222;
+    classDef mid fill:#fff0da,stroke:#b7791f,color:#222;
+    classDef kpi fill:#e0f2ec,stroke:#27816a,color:#222;
+    class A,B,D action;
+    class E,F,G,H,I,J mid;
+    class C kpi;

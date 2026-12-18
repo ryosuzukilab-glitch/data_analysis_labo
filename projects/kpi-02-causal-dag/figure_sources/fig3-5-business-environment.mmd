@@ -1,0 +1,31 @@
+flowchart TD
+    subgraph E[市場・競争環境：3C分析の顧客・競合]
+        direction LR
+        A[市場需要・施設来館数]
+        B[季節・施設イベント]
+        D[競合の価格・品揃え]
+    end
+    E --> F[事前の需要予測]
+    E --> Y[顧客の来店・購入・商品選択]
+    subgraph S[自社：マーケティング・ミックスと業務方針]
+        direction LR
+        J[販売価格・販促条件]
+        K[広告配信条件]
+        L[発注・補充方針]
+        M[人員配置・業務配分]
+    end
+    F --> S
+    E --> J
+    S --> H[店頭の接客・在庫・購買環境]
+    K --> Y
+    J --> Y
+    H --> Y
+    Y -. 集計 .-> R[来店者数・購入率・平均購入単価]
+    classDef env fill:#eef0f3,stroke:#8993a2,color:#222;
+    classDef action fill:#e8f1fc,stroke:#4279ba,color:#222;
+    classDef mid fill:#fff0da,stroke:#b7791f,color:#222;
+    classDef kpi fill:#e0f2ec,stroke:#27816a,color:#222;
+    class A,B,D,F env;
+    class J,K,L,M action;
+    class H,Y mid;
+    class R kpi;

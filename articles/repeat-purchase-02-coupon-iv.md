@@ -34,7 +34,7 @@ published: false
 
 クーポンを見た人が、商品名だけ覚えて帰る。翌週、初めてその商品を買う。もしこの経路があると、今回の購入を介さずに配布が次回の選択を変えています。図には $Z\to Y$ の矢印が必要です。
 
-こうした場合も、抽選した群を比較すれば配布の総効果は測れます。一方、冒頭の50件をすべて今回の購買経験に帰属させることはできません。
+こうした場合も、抽選した群を比較すれば配布の総効果は測れますが今回はスコープ外としています。
 
 # 2. 10ポイントは誰の効果か
 
@@ -74,7 +74,7 @@ $$
 \frac{\Delta_Y}{\Delta_D}=E[Y(1)-Y(0)\mid C]=LATE.
 $$
 
-これが[Imbens & Angrist（1994）](https://www.gsb.stanford.edu/faculty-research/publications/identification-estimation-local-average-treatment-effects)の局所平均処置効果です。冒頭の10ポイントは、これらの条件が成立する場合に、配布で当期の購入を変えた人に対して解釈できます。
+これが[Imbens & Angrist（1994）](https://www.gsb.stanford.edu/faculty-research/publications/identification-estimation-local-average-treatment-effects)の**局所平均処置効果(Local Average Treatment Effects)** です。冒頭の10ポイントは、これらの条件が成立する場合に、配布で当期の購入を変えた人に対して解釈できます。
 
 ## 2.3 施策の担当者にはどの数字を渡すか
 
